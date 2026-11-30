@@ -237,14 +237,25 @@
      No code ever scrolls this track; reset once on load and the first time the
      section enters the viewport, so the opening state is always 3 full cards. */
   var freshTrack = document.getElementById('freshTrack');
-  var freshResetDone = false;
-  function resetFresh() {
-    if (freshTrack && !freshResetDone) { freshTrack.scrollLeft = 0; freshResetDone = true; }
-  }
+  function resetFresh() { if (freshTrack) freshTrack.scrollLeft = 0; }
   resetFresh();
+  /* Chrome restores a scroller's saved scrollLeft after navigation (the probe
+     scrolled this track, then reloaded) — a parse-time reset is overwritten by
+     that restoration, which is why the first card stayed clipped. Re-assert
+     after load and on pageshow, both of which fire after restoration. The
+     observer only resets the first time the section enters view, so it never
+     fights the visitor's own scrolling. */
+  var freshResetDone = false;
+  function resetFreshOnce() {
+    if (!freshResetDone) { resetFresh(); freshResetDone = true; }
+  }
+  function resetFreshAfterLoad() { resetFresh(); setTimeout(resetFresh, 800); }
+  if (document.readyState === 'complete') { resetFreshAfterLoad(); }
+  else { window.addEventListener('load', resetFreshAfterLoad); }
+  window.addEventListener('pageshow', resetFresh);
   if (freshTrack && 'IntersectionObserver' in window) {
     var fo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) resetFresh(); });
+      entries.forEach(function (e) { if (e.isIntersecting) resetFreshOnce(); });
     }, { threshold: 0.05 });
     fo.observe(freshTrack);
   }
