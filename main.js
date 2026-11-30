@@ -14,28 +14,77 @@
     setTimeout(enter, 2500); /* failsafe: never trap the visitor */
   }
 
-  /* ---------- hero video : autoplay alone stalled in the live probe (poster froze) ----------
-     The file itself is verified (200 video/mp4, range 206), the tag is correct, nothing
-     layers over it — so drive playback from JS: play on load + on canplay, retry once
-     after 3s if still paused, retry on the first pointerdown. Poster stays the fallback
-     only if the video element itself errors. */
-  var heroVideo = document.getElementById('heroVideo');
-  function playHero() {
-    if (!heroVideo) return;
-    heroVideo.muted = true;
+  /* ---------- hero montage : three verified clips crossfading every ~4s ----------
+     Clip 1 Pexels 4121749 "A Woman Picking Bread in the Grocery" (1920x1080, 10.7s,
+     200 video/mp4, frame-checked: hand picking a loaf from a bakery display).
+     Clip 2 Mixkit "Latte art" 810-720.mp4 (1280x720, 34s, 200 video/mp4, frame-checked:
+     milk poured into espresso). Clip 3 Mixkit "Expert pastry chef covering a cake
+     with icing" 50017-720.mp4 (1280x720, 18.3s, 200 video/mp4, frame-checked: chef
+     icing a cake on a turntable). Two stacked <video> elements alternate opacity;
+     the incoming clip is played before the fade, and the fade waits for canplay
+     (1.5s fallback) so the swap never shows a black frame. Poster stays the
+     fallback only if a video element itself errors. Pexels-only was not possible:
+     search returned no other pexels.com/video page (the one found was a communion
+     ritual, wrong subject), so clips 2-3 are Mixkit free-license stock. */
+  var heroClips = [
+    'https://videos.pexels.com/video-files/4121749/4121749-hd_1920_1080_25fps.mp4',
+    'https://assets.mixkit.co/videos/810/810-720.mp4',
+    'https://assets.mixkit.co/videos/50017/50017-720.mp4'
+  ];
+  var heroVids = [document.getElementById('heroVideoA'), document.getElementById('heroVideoB')];
+  var heroIdx = 0, heroActive = 0, heroSwapping = false;
+  function playVid(v) {
+    if (!v) return;
+    v.muted = true;
     try {
-      var p = heroVideo.play();
+      var p = v.play();
       if (p && p.catch) p.catch(function () { /* retried by the timer / gesture below */ });
     } catch (e) { /* play() not implemented in this environment; autoplay attr remains */ }
   }
-  if (heroVideo) {
+  function playHero() { playVid(heroVids[heroActive]); }
+  function swapHero() {
+    if (heroSwapping) return;
+    var next = heroVids[1 - heroActive];
+    var prev = heroVids[heroActive];
+    if (!next || !prev) return;
+    heroSwapping = true;
+    var ni = (heroIdx + 1) % heroClips.length;
+    var done = false;
+    function doFade() {
+      if (done) return;
+      done = true;
+      heroSwapping = false;
+      next.classList.remove('hero-video--hidden');
+      prev.classList.add('hero-video--hidden');
+      prev.pause();
+      heroActive = 1 - heroActive;
+      heroIdx = ni;
+    }
+    if (next.getAttribute('data-clip') !== String(ni)) {
+      next.setAttribute('data-clip', String(ni));
+      next.src = heroClips[ni];
+      next.load();
+    }
+    playVid(next);
+    if (next.readyState >= 2) { setTimeout(doFade, 400); }
+    else {
+      var to = setTimeout(doFade, 1500);
+      next.addEventListener('canplay', function onCp() {
+        clearTimeout(to);
+        next.removeEventListener('canplay', onCp);
+        doFade();
+      });
+    }
+  }
+  if (heroVids[0] && heroVids[1]) {
     playHero();
-    heroVideo.addEventListener('canplay', playHero);
-    setTimeout(function () { if (heroVideo.paused) playHero(); }, 3000);
+    heroVids[0].addEventListener('canplay', playHero);
+    setTimeout(function () { if (heroVids[heroActive].paused) playHero(); }, 3000);
     document.addEventListener('pointerdown', function onFirstGesture() {
       playHero();
       document.removeEventListener('pointerdown', onFirstGesture);
     });
+    setInterval(swapHero, 4000);
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -95,14 +144,15 @@
      One shared portrait lives in a sticky box INSIDE .work-list, so it stays
      viewport-centred while rows scroll past but can never bleed over the featured
      bar or the Fresh headline. The knockout layer shows the photo through the
-     letters ONLY where the portrait overlaps the name: its background is sized to
-     the portrait's displayed size and positioned by the portrait's offset from the
-     name on BOTH axes (recomputed every scroll); outside the portrait rect the
-     top layer is transparent and the solid-black underlayer shows. */
+     letters ONLY where the portrait overlaps the name: its background is
+     background-attachment:fixed, sized to the portrait's displayed size and
+     positioned at the portrait's viewport position (set once in CSS, no per-scroll
+     math to drift); outside the portrait rect the top layer is transparent and
+     the solid-black underlayer shows. The tagline sits ON the photo's top-right
+     corner, never above it where the next grey name crosses it. */
   var rows = Array.prototype.slice.call(document.querySelectorAll('.wrow'));
   var progress = document.getElementById('workProgress');
   var list = document.getElementById('workList');
-  var portraitBox = document.querySelector('.work-portrait');
   var portraitImg = document.getElementById('workPortraitImg');
   var portraitTag = document.getElementById('workPortraitTag');
   var activePortrait = -1;
@@ -122,21 +172,7 @@
       var d = Math.abs((b.top + b.bottom) / 2 - mid);
       if (d < bestD) { bestD = d; best = r; }
     });
-    rows.forEach(function (r) {
-      var on = r === best;
-      r.classList.toggle('is-active', on);
-      if (on && portraitBox) {
-        /* align the knockout slice with the real portrait rect on both axes */
-        var knock = r.querySelector('.wname-knock');
-        var pr = portraitBox.getBoundingClientRect();
-        var nr = knock ? knock.getBoundingClientRect() : null;
-        if (knock && nr && pr.width > 0 && nr.width > 0) {
-          knock.style.backgroundSize = pr.width.toFixed(0) + 'px ' + pr.height.toFixed(0) + 'px';
-          knock.style.backgroundPosition = (pr.left - nr.left).toFixed(1) + 'px ' + (pr.top - nr.top).toFixed(1) + 'px';
-          knock.style.backgroundRepeat = 'no-repeat';
-        }
-      }
-    });
+    rows.forEach(function (r) { r.classList.toggle('is-active', r === best); });
     if (best) {
       var bi = rows.indexOf(best);
       if (bi !== activePortrait) {
@@ -215,9 +251,11 @@
   var cA = document.getElementById('cookieAccept');
   var cD = document.getElementById('cookieDecline');
   var cC = document.getElementById('cookieCustomise');
+  var cX = document.getElementById('cookieClose');
   if (cA) cA.addEventListener('click', hideCookie);
   if (cD) cD.addEventListener('click', hideCookie);
   if (cC) cC.addEventListener('click', hideCookie);
+  if (cX) cX.addEventListener('click', hideCookie);
 
   /* ---------- scroll pump (rAF-throttled) ---------- */
   var ticking = false;

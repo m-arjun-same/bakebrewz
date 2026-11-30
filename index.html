@@ -20,7 +20,7 @@
   <nav class="header-pills" aria-label="Main">
     <a class="pill pill--ghost" href="#menu">MENU</a>
     <a class="pill pill--ghost" href="#story">OUR STORY</a>
-    <a class="pill pill--ghost" href="#visit">VISIT US</a>
+    <a class="pill pill--ghost" href="#footer">VISIT US</a>
   </nav>
 </header>
 
@@ -28,8 +28,11 @@
 
   <!-- HERO : full-viewport showreel video, staggered 3-line headline, no CTA -->
   <section class="hero" aria-label="Bakebrewz — Slice. Sip. Savour.">
-    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-02-27T20%3A09%3A28.520Z-ea59765a-2afe-4723-863d-bf9eef0d625c&amp;w=3840&amp;q=75">
+    <video class="hero-video" id="heroVideoA" data-clip="0" autoplay muted loop playsinline preload="auto" poster="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-02-27T20%3A09%3A28.520Z-ea59765a-2afe-4723-863d-bf9eef0d625c&amp;w=3840&amp;q=75">
       <source src="https://videos.pexels.com/video-files/4121749/4121749-hd_1920_1080_25fps.mp4" type="video/mp4">
+    </video>
+    <video class="hero-video hero-video--hidden" id="heroVideoB" data-clip="1" muted loop playsinline preload="auto" poster="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-02-27T20%3A09%3A28.520Z-ea59765a-2afe-4723-863d-bf9eef0d625c&amp;w=3840&amp;q=75">
+      <source src="https://assets.mixkit.co/videos/810/810-720.mp4" type="video/mp4">
     </video>
     <div class="hero-shade"></div>
     <h1 class="hero-title">
@@ -48,10 +51,9 @@
         <span class="intro-line">BAKES.</span>
         <span class="intro-line">KPHB&rsquo;S FAVOURITE.</span>
       </h2>
-      <div class="intro-mark" aria-hidden="true">B</div>
       <p class="intro-serif">Kukatpally&rsquo;s bakery &amp; cafe.</p>
       <p class="intro-body">Designer cakes, signature sandwiches and cloud coffee &mdash; baked fresh, made to be remembered. A women-led venture by cake artist Nandita, former guest chef with Marriott Group of Hotels.</p>
-      <a class="pill pill--dark" href="#visit">VISIT US &rarr;</a>
+      <a class="pill pill--dark" href="#footer">VISIT US &rarr;</a>
     </div>
     <figure class="intro-photo" aria-label="Bakery display case">
       <img src="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-03-18T02%3A26%3A07.465Z-ce1609d7-bb03-4ec2-965d-3a16457d5f3c&amp;w=828&amp;q=85" alt="Bakery cafe interior with a full display case" loading="lazy">
@@ -221,7 +223,7 @@
   </section>
 
   <!-- FOOTER : black, centred 3 columns over a dark B watermark -->
-  <footer class="site-footer" id="visit">
+  <footer class="site-footer" id="footer">
     <div class="foot-b" aria-hidden="true">B</div>
     <div class="foot-cols">
       <div class="foot-connect">
@@ -234,7 +236,7 @@
         <a href="#top">HOME</a>
         <a href="#menu">MENU</a>
         <a href="#story">OUR STORY</a>
-        <a href="#visit">VISIT US</a>
+        <a href="#footer">VISIT US</a>
       </nav>
       <div class="foot-know">
         <span class="foot-label">BE IN THE KNOW</span>
@@ -242,12 +244,12 @@
         <a class="pill pill--white" href="https://wa.me/919163532292" target="_blank" rel="noopener">ORDER ON WHATSAPP &rarr;</a>
       </div>
     </div>
-    <div class="foot-word" aria-hidden="true"><span id="footWord">BAKEBREWZ&nbsp;BAKEBREWZ&nbsp;BAKEBREWZ</span></div>
     <div class="foot-locs">
       <span>G FLOOR, H NO. 16-31-575, KPHB 6TH PHASE RD, KUKATPALLY, HYDERABAD 500085</span>
       <span>WHATSAPP 91635 32292</span>
       <span>INSTAGRAM @BAKEBREWZ</span>
     </div>
+    <div class="foot-word" aria-hidden="true"><span id="footWord">BAKEBREWZ&nbsp;BAKEBREWZ&nbsp;BAKEBREWZ</span></div>
     <div class="foot-base">
       <span class="foot-legal">PRIVACY &middot; TERMS &middot; COOKIES</span>
       <span>KPHB PHASE 6 &middot; HYDERABAD</span>
@@ -259,6 +261,7 @@
 
 <!-- COOKIE BANNER : white box, bottom-right, dismisses on click -->
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookie preferences">
+  <button type="button" class="cookie-x" id="cookieClose" aria-label="Close cookie preferences">&times;</button>
   <p class="cookie-title">COOKIE PREFERENCES</p>
   <p>We use cookies to improve your experience.</p>
   <div class="cookie-btns">
@@ -266,6 +269,7 @@
     <button type="button" class="cookie-btn" id="cookieDecline">DECLINE ALL</button>
     <button type="button" class="cookie-btn cookie-btn--solid" id="cookieAccept">ACCEPT ALL</button>
   </div>
+  <a class="cookie-policy" href="#footer">COOKIE POLICY</a>
 </div>
 
 <script src="main.js"></script>
