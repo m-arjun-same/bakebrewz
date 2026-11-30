@@ -186,10 +186,22 @@
       activePortrait = bi;
       var img = row.getAttribute('data-img');
       var tag = row.getAttribute('data-tag');
-      if (portraitImg && img) portraitImg.src = img;
+      if (portraitImg && img && portraitImg.getAttribute('src') !== img) {
+        /* hide the stale photo while the new one loads; the load/error
+           listener below restores it, so a slow fetch crossfades instead
+           of showing the wrong dish (probe saw Designer Cakes still up
+           at Bento Cakes on a fast scroll) */
+        portraitImg.style.opacity = '0';
+        portraitImg.src = img;
+      }
       if (portraitTag && tag) portraitTag.textContent = tag;
     }
     if (list) list.classList.add('has-active');
+  }
+  if (portraitImg) {
+    var showPortrait = function () { portraitImg.style.opacity = ''; };
+    portraitImg.addEventListener('load', showPortrait);
+    portraitImg.addEventListener('error', showPortrait);
   }
   function updateRows() { /* pump fallback: nearest row to viewport middle */
     if (!rows.length) return;
@@ -313,8 +325,8 @@
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
     gsap.to('.hero-title', {
-      y: -140, opacity: 0.25, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+      y: -140, opacity: 0.15, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=45%', scrub: true }
     });
     /* intro : line-mask title rise, copy rises after it, photo clip-wipes up,
        giant B parallaxes */
