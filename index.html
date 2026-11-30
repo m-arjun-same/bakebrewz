@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakebrewz | Slice. Sip. Savour.</title>
+<meta name="description" content="Bakebrewz — bakery &amp; cafe in KPHB Phase 6, Hyderabad. Designer cakes, signature sandwiches and cloud coffee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PRELOADER : full-screen black, fades out -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-word">BAKE <img class="pre-img" src="https://platedwhisk.com/wp-content/uploads/2026/01/Image_x1-28.png" alt=""> BREWZ</div>
+</div>
+
+<!-- HEADER : top-only, NOT sticky — scrolls away -->
+<header class="site-header">
+  <a class="wordmark" href="#top">BAKEBREWZ</a>
+  <nav class="header-pills" aria-label="Main">
+    <a class="pill pill--ghost" href="#menu">MENU</a>
+    <a class="pill pill--ghost" href="#story">OUR STORY</a>
+    <a class="pill pill--ghost" href="#visit">VISIT US</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO : full-viewport, full-bleed bakery photo, slow Ken Burns zoom -->
+  <section class="hero" aria-label="Bakebrewz — Slice. Sip. Savour.">
+    <div class="hero-bg" role="img" aria-label="Bakery display case full of cakes and pastries"></div>
+    <div class="hero-shade"></div>
+    <h1 class="hero-title">
+      <span class="hline"><span class="hline-in">SLICE.</span></span>
+      <span class="hline"><span class="hline-in hline-in--big">SIP.</span></span>
+      <span class="hline"><span class="hline-in hline-in--outline">SAVOUR.</span></span>
+    </h1>
+  </section>
+
+  <!-- INTRO : pale grey, centred -->
+  <section class="intro" id="story">
+    <h2 class="intro-title">
+      <span class="intro-line intro-line--pink">UNRIVALLED</span>
+      <span class="intro-line">BAKES.</span>
+      <span class="intro-line">KPHB&rsquo;S FAVOURITE.</span>
+    </h2>
+    <figure class="intro-photo reveal">
+      <img src="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-03-15T09%3A05%3A28.185Z-efd2c5b6-b523-4c5e-a8e7-2b0ff6395726&amp;w=828&amp;q=85" alt="Inside a bright bakery cafe, a display case full of cakes and pastries" width="570" height="600" loading="lazy">
+    </figure>
+    <p class="intro-serif">Kukatpally&rsquo;s bakery &amp; cafe.</p>
+    <p class="intro-body">Designer cakes, signature sandwiches and cloud coffee &mdash; baked fresh, made to be remembered. A women-led venture by cake artist Nandita, former guest chef with Marriott Group of Hotels.</p>
+    <a class="pill pill--dark" href="#visit">VISIT US &rarr;</a>
+  </section>
+
+  <!-- FEATURED : slim auto-advancing strip, 1/5 -->
+  <section class="featured" aria-label="Featured signatures">
+    <div class="feat-slide is-active" data-slide="0" style="--bg:url('https://platedwhisk.com/wp-content/uploads/2026/01/Image_x1-28.png')">
+      <div class="feat-left">
+        <div class="feat-word" aria-hidden="true">SANDWICH</div>
+        <div class="feat-sub">FEATURED SIGNATURES</div>
+        <a class="feat-all" href="#menu">ALL MENU &rarr;</a>
+      </div>
+      <div class="feat-mid">
+        <span class="feat-count"><span id="featNum">1</span>/5</span>
+        <span class="feat-dots" id="featDots" role="tablist" aria-label="Featured signatures">
+          <button class="dot is-active" data-go="0" aria-label="Signature Sandwich"></button>
+          <button class="dot" data-go="1" aria-label="Sizzling Brownie"></button>
+          <button class="dot" data-go="2" aria-label="Designer Cakes"></button>
+          <button class="dot" data-go="3" aria-label="Golden Delight Waffle"></button>
+          <button class="dot" data-go="4" aria-label="Cloud Coffee Brew"></button>
+        </span>
+      </div>
+      <div class="feat-right">
+        <span class="feat-label">SIGNATURE</span>
+        <span class="feat-name" id="featName">Signature Sandwich</span>
+      </div>
+      <a class="pill pill--white feat-explore" href="#menu">EXPLORE &nearr;</a>
+    </div>
+  </section>
+
+  <!-- WORK : scroll-driven LIST (default) / horizontal GRID (toggle) -->
+  <section class="work" id="menu" aria-label="Menu">
+    <div class="work-list" id="workList">
+      <article class="wrow is-active" style="--img:url('https://foodieefairy.com/wp-content/uploads/2026/05/unnamed-file-992.webp')">
+        <span class="wnum">01</span>
+        <h3 class="wname">SIGNATURE SANDWICH</h3>
+        <figure class="wimg"><img src="https://foodieefairy.com/wp-content/uploads/2026/05/unnamed-file-992.webp" alt="Caprese focaccia sandwich with tomato, mozzarella and basil" loading="lazy"><figcaption class="wtag">Fresh. Flavorful. Irresistible.</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://dineinpetweb.gumlet.io/homewebsite/152749/thumb_1731923066_2024_11_18_15_14_19_Des_Brownie_Sizzler.jpg')">
+        <span class="wnum">02</span>
+        <h3 class="wname">SIZZLING BROWNIE</h3>
+        <figure class="wimg"><img src="https://dineinpetweb.gumlet.io/homewebsite/152749/thumb_1731923066_2024_11_18_15_14_19_Des_Brownie_Sizzler.jpg" alt="Sizzling brownie with vanilla ice cream on a hot plate" loading="lazy"><figcaption class="wtag">Hot plate. Cold ice cream.</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://img.clevup.in/520534/cat-theme-cakes-1782729706137.jpg')">
+        <span class="wnum">03</span>
+        <h3 class="wname">DESIGNER CAKES</h3>
+        <figure class="wimg"><img src="https://img.clevup.in/520534/cat-theme-cakes-1782729706137.jpg" alt="Two-tier pink celebration cake with fresh flowers" loading="lazy"><figcaption class="wtag">Life&rsquo;s sweetest moments celebrated!</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg')">
+        <span class="wnum">04</span>
+        <h3 class="wname">GOLDEN DELIGHT WAFFLE</h3>
+        <figure class="wimg"><img src="https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg" alt="Golden waffles with berries and vanilla ice cream" loading="lazy"><figcaption class="wtag">Waffles with sauce &amp; ice cream.</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://b2287888.assetcdn.net/2.0/2287888/wp-content/uploads/2025/06/iced-coffee-glass-cafe-768x578.jpg?lossy=1&amp;strip=1&amp;webp=1')">
+        <span class="wnum">05</span>
+        <h3 class="wname">CLOUD COFFEE</h3>
+        <figure class="wimg"><img src="https://b2287888.assetcdn.net/2.0/2287888/wp-content/uploads/2025/06/iced-coffee-glass-cafe-768x578.jpg?lossy=1&amp;strip=1&amp;webp=1" alt="Iced coffee in a tall glass at a cafe counter" loading="lazy"><figcaption class="wtag">Signature iced coffee.</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://images.squarespace-cdn.com/content/64b612eb026a1230c1977192/225dbb41-adeb-47c5-bf63-612bd60ddca1/C98DF81E-1C15-45EE-804A-ECD21350B7EE.jpeg?format=1500w&amp;content-type=image%2Fjpeg')">
+        <span class="wnum">06</span>
+        <h3 class="wname">BENTO CAKES</h3>
+        <figure class="wimg"><img src="https://images.squarespace-cdn.com/content/64b612eb026a1230c1977192/225dbb41-adeb-47c5-bf63-612bd60ddca1/C98DF81E-1C15-45EE-804A-ECD21350B7EE.jpeg?format=1500w&amp;content-type=image%2Fjpeg" alt="Small pastel bento cakes in takeout boxes" loading="lazy"><figcaption class="wtag">Sweet moments start here.</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://savorthebest.com/wp-content/uploads/2026/04/tres-leches-cake-recipe_8376.jpg')">
+        <span class="wnum">07</span>
+        <h3 class="wname">TRES LECHES</h3>
+        <figure class="wimg"><img src="https://savorthebest.com/wp-content/uploads/2026/04/tres-leches-cake-recipe_8376.jpg" alt="Slice of tres leches cake with whipped cream and strawberry" loading="lazy"><figcaption class="wtag">Soft, milky, baked fresh.</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://b.zmtcdn.com/data/dish_photos/3f0/43923d97fa433b8b64991e89ed9943f0.png')">
+        <span class="wnum">08</span>
+        <h3 class="wname">MAWA CAKE</h3>
+        <figure class="wimg"><img src="https://b.zmtcdn.com/data/dish_photos/3f0/43923d97fa433b8b64991e89ed9943f0.png" alt="Slices of yellow mawa cake with golden-brown tops" loading="lazy"><figcaption class="wtag">Yellow cake, topped with nuts.</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://asters.ca/__autogenerated__regular/collection/macaronsedited/3X2A8326.webp')">
+        <span class="wnum">09</span>
+        <h3 class="wname">MACARONS</h3>
+        <figure class="wimg"><img src="https://asters.ca/__autogenerated__regular/collection/macaronsedited/3X2A8326.webp" alt="Stack of colourful macarons" loading="lazy"><figcaption class="wtag">Crisp outside, soft inside.</figcaption></figure>
+      </article>
+      <article class="wrow" style="--img:url('https://www.bettantbakery.com/wp-content/uploads/2024/09/Croissant_0002-scaled.jpg')">
+        <span class="wnum">10</span>
+        <h3 class="wname">CROISSANTS</h3>
+        <figure class="wimg"><img src="https://www.bettantbakery.com/wp-content/uploads/2024/09/Croissant_0002-scaled.jpg" alt="Shelves of golden freshly baked croissants" loading="lazy"><figcaption class="wtag">Signature croissants, freshly baked.</figcaption></figure>
+      </article>
+    </div>
+
+    <div class="work-grid" id="workGrid" aria-label="Menu grid" hidden>
+      <div class="grid-track" id="gridTrack">
+        <article class="gcard"><img src="https://platedwhisk.com/wp-content/uploads/2026/01/Image_x1-28.png" alt="Caprese focaccia sandwich" loading="lazy"><span class="gtag">Fresh. Flavorful. Irresistible.</span><h3 class="gname">SIGNATURE<br>SANDWICH</h3></article>
+        <article class="gcard"><img src="https://brownieculturecafe.com/_next/image?url=%2Fimages%2Fsizzling-brownie-fudge.jpg&amp;w=828&amp;q=75" alt="Sizzling brownie with vanilla ice cream" loading="lazy"><span class="gtag">Hot plate. Cold ice cream.</span><h3 class="gname">SIZZLING<br>BROWNIE</h3></article>
+        <article class="gcard"><img src="https://minio.hangoutcakes.com/products/images/products/00011690-1-scaled.webp" alt="Two-tier pink cake with roses" loading="lazy"><span class="gtag">Life&rsquo;s sweetest moments celebrated!</span><h3 class="gname">DESIGNER<br>CAKES</h3></article>
+        <article class="gcard"><img src="https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg" alt="Golden waffles with ice cream and berries" loading="lazy"><span class="gtag">Waffles with sauce &amp; ice cream.</span><h3 class="gname">GOLDEN DELIGHT<br>WAFFLE</h3></article>
+        <article class="gcard"><img src="https://practicalwanderlust.com/wp-content/uploads/2017/05/Cold-Brew-coffee-1024x642.jpg" alt="Cold brew coffee with cream swirling in" loading="lazy"><span class="gtag">Signature iced coffee.</span><h3 class="gname">CLOUD<br>COFFEE</h3></article>
+        <article class="gcard"><img src="https://images.squarespace-cdn.com/content/64b612eb026a1230c1977192/225dbb41-adeb-47c5-bf63-612bd60ddca1/C98DF81E-1C15-45EE-804A-ECD21350B7EE.jpeg?format=1500w&amp;content-type=image%2Fjpeg" alt="Small pastel bento cakes" loading="lazy"><span class="gtag">Sweet moments start here.</span><h3 class="gname">BENTO<br>CAKES</h3></article>
+        <article class="gcard"><img src="https://savorthebest.com/wp-content/uploads/2026/04/tres-leches-cake-recipe_8376.jpg" alt="Tres leches cake slice" loading="lazy"><span class="gtag">Soft, milky, baked fresh.</span><h3 class="gname">TRES<br>LECHES</h3></article>
+        <article class="gcard"><img src="https://b.zmtcdn.com/data/dish_photos/3f0/43923d97fa433b8b64991e89ed9943f0.png" alt="Slices of yellow mawa cake" loading="lazy"><span class="gtag">Yellow cake, topped with nuts.</span><h3 class="gname">MAWA<br>CAKE</h3></article>
+        <article class="gcard"><img src="https://asters.ca/__autogenerated__regular/collection/macaronsedited/3X2A8326.webp" alt="Colourful macarons" loading="lazy"><span class="gtag">Crisp outside, soft inside.</span><h3 class="gname">MACARONS</h3></article>
+        <article class="gcard"><img src="https://cdn.shopify.com/s/files/1/0898/1371/3225/files/Croissants.jpg?v=1728494110" alt="Tray of golden croissants" loading="lazy"><span class="gtag">Signature croissants, freshly baked.</span><h3 class="gname">CROISSANTS</h3></article>
+        <article class="gcard"><img src="https://www.thedailymeal.com/img/gallery/10-popular-chain-restaurants-that-bake-their-bread-fresh/intro-1779129571.jpg" alt="Freshly baked bread rolls and loaves" loading="lazy"><span class="gtag">Freshly baked breads.</span><h3 class="gname">FRESH<br>BREADS</h3></article>
+        <article class="gcard"><img src="https://rimage.hitosara.com/gg/image/0031348706/0031348706S1001_740x555y.jpg" alt="Gourmet burger with fries" loading="lazy"><span class="gtag">The UFO burger.</span><h3 class="gname">UFO<br>BURGER</h3></article>
+        <article class="gcard"><img src="https://i.pinimg.com/736x/f2/67/c3/f267c386f03bdfa981a52027d3dc33a9.jpg" alt="Two glasses of bubble tea with tapioca pearls" loading="lazy"><span class="gtag">Boba teas, blue lagoon &amp; mint.</span><h3 class="gname">BOBA<br>TEAS</h3></article>
+        <article class="gcard"><img src="https://pizzapazzafoodtruck.com/wp-content/uploads/2022/07/crust.fire-1-1-scaled.jpg" alt="Cheesy pizza slice with fire behind" loading="lazy"><span class="gtag">Foot-long pizza.</span><h3 class="gname">FOOT-LONG<br>PIZZA</h3></article>
+      </div>
+    </div>
+
+    <div class="work-bar">
+      <div class="work-toggle" role="group" aria-label="Menu view">
+        <button class="view-btn is-active" id="btnList" type="button">LIST</button>
+        <button class="view-btn" id="btnGrid" type="button">GRID</button>
+      </div>
+      <div class="work-progress" aria-hidden="true"><span id="workProgress"></span></div>
+      <button class="pill pill--white" id="allMenuBtn" type="button">ALL MENU &rarr;</button>
+    </div>
+  </section>
+
+  <!-- FRESH FROM THE OVEN : black, horizontal carousel, verified material only -->
+  <section class="fresh" id="fresh" aria-label="Fresh from the oven">
+    <h2 class="fresh-title"><span>FRESH FROM</span><span>THE OVEN</span></h2>
+    <div class="fresh-track" id="freshTrack">
+      <article class="fcard"><figure><img src="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-03-18T02%3A26%3A07.465Z-ce1609d7-bb03-4ec2-965d-3a16457d5f3c&amp;w=828&amp;q=85" alt="Bakery cafe interior with a full display case" loading="lazy"><span class="fcat">REVIEW</span></figure><h3 class="fserif">60+ five-star Google reviews.</h3></article>
+      <article class="fcard"><figure><img src="https://images.squarespace-cdn.com/content/v1/548cd19ee4b08dc69644d863/76d9f265-5691-4d69-a1a6-e795c800a98c/AO0P2481.jpg?format=2500w" alt="Chocolate cake slice with ice cream and latte" loading="lazy"><span class="fcat">REVIEW</span></figure><h3 class="fserif">Benny Official: &ldquo;Cake is best taste and affordable prices.&rdquo;</h3></article>
+      <article class="fcard"><figure><img src="https://lesgateauxdemarie.com/wp-content/uploads/2023/12/FUN09848-scaled.jpg" alt="Fruit tarts on a tiered display" loading="lazy"><span class="fcat">REVIEW</span></figure><h3 class="fserif">Sampath K. · Ajay S. · Manas D. — Great taste. Lovely ambience. Great quality.</h3></article>
+      <article class="fcard"><figure><img src="https://platedwhisk.com/wp-content/uploads/2026/01/Image_x1-28.png" alt="Caprese focaccia sandwich" loading="lazy"><span class="fcat">MENU</span></figure><h3 class="fserif">Signature Sandwich: &ldquo;Simple ingredients. Extraordinary experience.&rdquo;</h3></article>
+      <article class="fcard"><figure><img src="https://minio.hangoutcakes.com/products/images/products/00011690-1-scaled.webp" alt="Two-tier pink celebration cake" loading="lazy"><span class="fcat">MENU</span></figure><h3 class="fserif">Designer Cakes: &ldquo;Sweet moments start here.&rdquo;</h3></article>
+      <article class="fcard"><figure><img src="https://www.bettantbakery.com/wp-content/uploads/2024/09/Croissant_0002-scaled.jpg" alt="Fresh croissants in a bakery display" loading="lazy"><span class="fcat">STORY</span></figure><h3 class="fserif">Nandita — cake artist, former guest chef with Marriott Group of Hotels.</h3></article>
+      <article class="fcard"><figure><img src="https://cdn.shopify.com/s/files/1/0898/1371/3225/files/Croissants.jpg?v=1728494110" alt="Tray of golden croissants" loading="lazy"><span class="fcat">STORY</span></figure><h3 class="fserif">Women-led venture. FSSAI registered.</h3></article>
+      <article class="fcard"><figure><img src="https://practicalwanderlust.com/wp-content/uploads/2017/05/Cold-Brew-coffee-1024x642.jpg" alt="Iced coffee with cream" loading="lazy"><span class="fcat">MENU</span></figure><h3 class="fserif">Cloud Coffee Brew: signature iced coffee, cold coffee with chocolate drizzle.</h3></article>
+      <article class="fcard"><figure><img src="https://whatsmoking.com/wp-content/uploads/2023/08/PXL_20230818_221109581a-scaled-735x976.jpg" alt="Pizza slice in front of a wood-fired oven" loading="lazy"><span class="fcat">STORY</span></figure><h3 class="fserif">Textured walls, red booths, a floral swing — a cafe made for selfies.</h3></article>
+    </div>
+    <div class="fresh-cta"><a class="pill pill--white" href="https://wa.me/919163532292" target="_blank" rel="noopener">ORDER ON WHATSAPP &rarr;</a></div>
+  </section>
+
+  <!-- MENU MARQUEE : black, giant outlined B, 8 words, photo swaps per word -->
+  <section class="marquee" id="marquee" aria-label="Menu words">
+    <div class="mq-bgs" aria-hidden="true">
+      <img class="mq-bg is-active" data-bg="0" src="https://minio.hangoutcakes.com/products/images/products/00011690-1-scaled.webp" alt="">
+      <img class="mq-bg" data-bg="1" src="https://platedwhisk.com/wp-content/uploads/2026/01/Image_x1-28.png" alt="">
+      <img class="mq-bg" data-bg="2" src="https://brownieculturecafe.com/_next/image?url=%2Fimages%2Fsizzling-brownie-fudge.jpg&amp;w=828&amp;q=75" alt="">
+      <img class="mq-bg" data-bg="3" src="https://practicalwanderlust.com/wp-content/uploads/2017/05/Cold-Brew-coffee-1024x642.jpg" alt="">
+      <img class="mq-bg" data-bg="4" src="https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg" alt="">
+      <img class="mq-bg" data-bg="5" src="https://images.squarespace-cdn.com/content/64b612eb026a1230c1977192/225dbb41-adeb-47c5-bf63-612bd60ddca1/C98DF81E-1C15-45EE-804A-ECD21350B7EE.jpeg?format=1500w&amp;content-type=image%2Fjpeg" alt="">
+      <img class="mq-bg" data-bg="6" src="https://www.thedailymeal.com/img/gallery/10-popular-chain-restaurants-that-bake-their-bread-fresh/intro-1779129571.jpg" alt="">
+      <img class="mq-bg" data-bg="7" src="https://i.pinimg.com/736x/f2/67/c3/f267c386f03bdfa981a52027d3dc33a9.jpg" alt="">
+    </div>
+    <div class="mq-b" aria-hidden="true">B</div>
+    <div class="mq-words" id="mqWords">
+      <button type="button" class="mq-word is-active" data-word="0">DESIGNER CAKES</button>
+      <button type="button" class="mq-word" data-word="1">SIGNATURE SANDWICH</button>
+      <button type="button" class="mq-word" data-word="2">SIZZLING BROWNIE</button>
+      <button type="button" class="mq-word" data-word="3">CLOUD COFFEE</button>
+      <button type="button" class="mq-word" data-word="4">GOLDEN WAFFLE</button>
+      <button type="button" class="mq-word" data-word="5">BENTO CAKES</button>
+      <button type="button" class="mq-word" data-word="6">FRESH BREADS</button>
+      <button type="button" class="mq-word" data-word="7">BOBA</button>
+    </div>
+  </section>
+
+  <!-- FOOTER : black -->
+  <footer class="site-footer" id="visit">
+    <div class="foot-top">
+      <div class="foot-connect">
+        <span class="foot-label">CONNECT</span>
+        <a href="https://www.instagram.com/bakebrewz/" target="_blank" rel="noopener">INSTAGRAM &nearr;</a>
+        <a href="https://wa.me/919163532292" target="_blank" rel="noopener">WHATSAPP &nearr;</a>
+        <span class="foot-plain">FACEBOOK &middot; 850 FOLLOWERS</span>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#top">HOME</a>
+        <a href="#menu">MENU</a>
+        <a href="#story">OUR STORY</a>
+        <a href="#visit">VISIT US</a>
+      </nav>
+    </div>
+    <div class="foot-mid">
+      <div class="foot-loc">
+        <span class="foot-label">GET IN TOUCH</span>
+        <address>
+          G floor, H No. 16-31-575, KPHB 6th Phase Rd,<br>
+          Kukatpally Housing Board Colony, Hyderabad,<br>
+          Telangana 500085
+        </address>
+        <p class="foot-contact">
+          <a href="https://wa.me/919163532292" target="_blank" rel="noopener">WhatsApp 91635 32292</a><br>
+          <a href="https://www.instagram.com/bakebrewz/" target="_blank" rel="noopener">Instagram @bakebrewz &middot; 830 followers</a>
+        </p>
+        <a class="pill pill--white foot-cta" href="https://wa.me/919163532292" target="_blank" rel="noopener">ORDER ON WHATSAPP &rarr;</a>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true"><span id="footWord">BAKEBREWZ&nbsp;BAKEBREWZ&nbsp;BAKEBREWZ</span></div>
+    <div class="foot-base">
+      <span>&copy; BAKEBREWZ 2026. ALL RIGHTS RESERVED.</span>
+      <span>KPHB PHASE 6 &middot; HYDERABAD</span>
+    </div>
+  </footer>
+
+</main>
+<script src="main.js"></script>
+</body>
+</html>
