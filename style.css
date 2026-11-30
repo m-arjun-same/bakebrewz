@@ -76,15 +76,15 @@ body.loaded .hline:nth-child(3) .hline-in{transition-delay:.16s}
 /* ---------- featured strip ---------- */
 .featured{background:var(--footer);color:#fff}
 .feat-slide{min-height:135px;display:flex;align-items:center;gap:clamp(16px,3vw,48px);
-  padding:18px clamp(16px,2vw,32px);overflow:hidden}
+  padding:0 clamp(16px,2vw,32px);overflow:hidden}
 .feat-left{flex:1 1 auto;min-width:0}
-.feat-word{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:clamp(56px,8.5vw,120px);
+.feat-word{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:clamp(48px,5.2vw,84px);
   line-height:.8;letter-spacing:-.02em;white-space:nowrap;
   background-image:var(--bg);background-size:cover;background-position:center;
   -webkit-background-clip:text;background-clip:text;color:transparent;
   transition:background-image .6s var(--ease)}
-.feat-sub{font-size:11px;letter-spacing:.22em;color:#9a9a9a;margin-top:10px}
-.feat-all{font-size:12px;letter-spacing:.14em;text-decoration:underline;text-underline-offset:4px;display:inline-block;margin-top:6px}
+.feat-sub{font-size:11px;letter-spacing:.22em;color:#9a9a9a;margin-top:6px}
+.feat-all{font-size:12px;letter-spacing:.14em;text-decoration:underline;text-underline-offset:4px;display:inline-block;margin-top:4px}
 .feat-mid{display:flex;flex-direction:column;align-items:center;gap:12px}
 .feat-count{font-family:var(--disp);font-size:20px;letter-spacing:.08em}
 .feat-dots{display:flex;gap:8px}
