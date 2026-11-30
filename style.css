@@ -20,7 +20,6 @@
   --sans:'Inter',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
 body{background:var(--footer);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -86,7 +85,7 @@ body.loaded .hline--3 .hline-in{transition-delay:.16s}
   font-family:var(--disp);font-weight:600;font-size:140vh;line-height:.8;color:transparent;
   -webkit-text-stroke:1px rgba(0,0,0,.28);pointer-events:none}
 .intro-inner{position:relative;z-index:1}
-.intro-title{font-family:var(--disp);font-weight:600;text-transform:uppercase;
+.intro-title{font-family:var(--disp);font-weight:600;text-transform:uppercase;overflow:hidden;
   font-size:clamp(48px,7vw,130px);line-height:.9;letter-spacing:-.02em}
 .intro-line{display:block}
 .intro-line--pink{color:var(--pink)}
@@ -102,7 +101,7 @@ body.loaded .hline--3 .hline-in{transition-delay:.16s}
   transition:opacity .6s var(--ease)}
 .feat-stage-shade{position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.12) 45%,rgba(0,0,0,.55))}
-.feat-stage-word{position:absolute;left:clamp(16px,2vw,32px);bottom:150px;z-index:2;
+.feat-stage-word{position:absolute;left:clamp(16px,2vw,32px);bottom:150px;z-index:2;overflow:hidden;
   font-family:var(--disp);font-weight:600;text-transform:uppercase;text-align:left;
   font-size:clamp(72px,12.5vw,240px);line-height:.84;letter-spacing:-.02em;
   color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
@@ -188,7 +187,7 @@ body.loaded .hline--3 .hline-in{transition-delay:.16s}
 
 /* ---------- fresh from the oven : one-line headline, 16/9 cards, category above title ---------- */
 .fresh{background:var(--footer);color:#fff;padding:clamp(80px,9vw,140px) 0 clamp(70px,7vw,110px)}
-.fresh-title{font-family:var(--disp);font-weight:600;text-transform:uppercase;white-space:nowrap;
+.fresh-title{font-family:var(--disp);font-weight:600;text-transform:uppercase;white-space:nowrap;overflow:hidden;
   font-size:7.6vw;line-height:.84;letter-spacing:-.02em;padding:0 clamp(16px,2vw,32px);margin-bottom:56px}
 .fresh-track{display:flex;gap:2vw;overflow-x:auto;padding:0 clamp(16px,2vw,32px) 12px;
   scrollbar-width:none;-ms-overflow-style:none}
@@ -259,10 +258,6 @@ body.loaded .hline--3 .hline-in{transition-delay:.16s}
   text-decoration:underline;text-underline-offset:3px}
 .cookie-btn--solid{background:#111;color:#fff}
 .cookie.hide{display:none}
-
-/* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(36px) scale(.985);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
 
 /* ---------- responsive-breakpoints skill: phone ≤767 / tablet 768–1366 / desktop ≥1367 ----------
    Test widths: 344 / 390 / 430 phone, 820 / 1366 tablet, ≥1367 desktop. Nothing overflows at 344. */

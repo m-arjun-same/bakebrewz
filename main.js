@@ -1,4 +1,5 @@
-/* Bakebrewz — own code. No libraries. Ease: cubic-bezier(0.19,1,0.22,1). */
+/* Bakebrewz — own code. Motion: Lenis 1.1.14 + GSAP 3.12.5 / ScrollTrigger, vendored
+   in vendor/ (no CDN). Ease: cubic-bezier(0.19,1,0.22,1). */
 (function () {
   'use strict';
 
@@ -63,14 +64,48 @@
     scheduleHero();
   }
 
-  /* ---------- reveal on scroll ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    revealEls.forEach(function (el) { ro.observe(el); });
-  } else { revealEls.forEach(function (el) { el.classList.add('in'); }); }
+  /* ---------- MOTION : Lenis smooth scroll + GSAP ScrollTrigger ----------
+     Vendored in vendor/ (no CDN): lenis.min.js 1.1.14, gsap.min.js 3.12.5,
+     ScrollTrigger.min.js 3.12.5. If any of them fails to load, or the visitor
+     prefers reduced motion, hasMotion is false and the page falls back to
+     native scrolling with the rAF pump at the end — nothing is ever hidden
+     by a missing library: every GSAP "from" state is set by GSAP itself, so
+     with no GSAP everything is simply visible. The init is guarded: a throw
+     here degrades to the fallback instead of killing the page. */
+  var reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasMotion = !reducedMotion && typeof window.Lenis === 'function' && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  var lenis = null;
+  if (hasMotion) {
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      window.__lenis = lenis; /* probe hook: the live check reads this */
+    } catch (e) { hasMotion = false; lenis = null; }
+  }
+  /* every in-page scroll (pills, wordmark, ALL MENU, marquee word) goes
+     through Lenis when it is live, else smooth scrollIntoView */
+  function smoothScrollTo(el, center) {
+    if (!el) return;
+    if (lenis) {
+      var off = center ? -(window.innerHeight / 2 - el.offsetHeight / 2) : 0;
+      lenis.scrollTo(el, { offset: off, duration: 1.4 });
+    } else if (el.scrollIntoView) {
+      el.scrollIntoView({ behavior: 'smooth', block: center ? 'center' : 'start' });
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href');
+    if (!id || id.length < 2) return;
+    var t = document.querySelector(id);
+    if (!t) return;
+    e.preventDefault();
+    smoothScrollTo(t, false);
+  });
 
   /* ---------- featured : full-viewport stage + slim bar, autoplay loop ---------- */
   var slides = [
@@ -104,6 +139,10 @@
     if (featName) featName.textContent = s.name;
     if (featNum) featNum.textContent = String(featIndex + 1);
     dots.forEach(function (d, j) { d.classList.toggle('is-active', j === featIndex); });
+    if (hasMotion && featStageWordL1 && featStageWordL2) {
+      gsap.fromTo([featStageWordL1, featStageWordL2], { yPercent: 55, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .06, overwrite: 'auto' });
+      if (featStageTag) gsap.fromTo(featStageTag, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'expo.out', overwrite: 'auto' });
+    }
   }
   function startFeat() { stopFeat(); featTimer = setInterval(function () { showFeat(featIndex + 1); }, 6000); }
   function stopFeat() { if (featTimer) { clearInterval(featTimer); featTimer = null; } }
@@ -137,7 +176,22 @@
     activePortrait = -1;
     if (list) list.classList.remove('has-active');
   }
-  function updateRows() {
+  /* one row becomes active: shared by the pump fallback and the ScrollTrigger
+     row triggers, so both drivers agree on what "active" means */
+  function activateRow(row) {
+    rows.forEach(function (r) { r.classList.toggle('is-active', r === row); });
+    if (!row) { if (list) list.classList.remove('has-active'); activePortrait = -1; return; }
+    var bi = rows.indexOf(row);
+    if (bi !== activePortrait) {
+      activePortrait = bi;
+      var img = row.getAttribute('data-img');
+      var tag = row.getAttribute('data-tag');
+      if (portraitImg && img) portraitImg.src = img;
+      if (portraitTag && tag) portraitTag.textContent = tag;
+    }
+    if (list) list.classList.add('has-active');
+  }
+  function updateRows() { /* pump fallback: nearest row to viewport middle */
     if (!rows.length) return;
     if (list.hidden) { clearRows(); return; }
     var lb = list.getBoundingClientRect();
@@ -148,20 +202,7 @@
       var d = Math.abs((b.top + b.bottom) / 2 - mid);
       if (d < bestD) { bestD = d; best = r; }
     });
-    rows.forEach(function (r) { r.classList.toggle('is-active', r === best); });
-    if (best) {
-      var bi = rows.indexOf(best);
-      if (bi !== activePortrait) {
-        activePortrait = bi;
-        var img = best.getAttribute('data-img');
-        var tag = best.getAttribute('data-tag');
-        if (portraitImg && img) portraitImg.src = img;
-        if (portraitTag && tag) portraitTag.textContent = tag;
-      }
-      if (list) list.classList.add('has-active');
-    } else if (list) {
-      list.classList.remove('has-active');
-    }
+    activateRow(best);
     if (progress && list) {
       var total = lb.height - window.innerHeight;
       var done = Math.min(1, Math.max(0, -lb.top / (total || 1)));
@@ -179,14 +220,14 @@
     grid.hidden = !isGrid;
     btnList.classList.toggle('is-active', !isGrid);
     btnGrid.classList.toggle('is-active', isGrid);
-    if (isGrid) clearRows(); else updateRows();
+    if (isGrid) { clearRows(); } else { updateRows(); if (hasMotion) ScrollTrigger.refresh(); }
   }
   btnList.addEventListener('click', function () { setView('list'); });
   btnGrid.addEventListener('click', function () { setView('grid'); });
   var allMenuBtn = document.getElementById('allMenuBtn');
   if (allMenuBtn) allMenuBtn.addEventListener('click', function () {
     setView('grid');
-    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    smoothScrollTo(document.getElementById('menu'), false);
   });
 
   /* ---------- marquee words : scroll-driven + click, photo swaps ---------- */
@@ -199,7 +240,7 @@
   words.forEach(function (w, i) {
     w.addEventListener('click', function () {
       setWord(i);
-      w.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      smoothScrollTo(w, true);
     });
   });
   if ('IntersectionObserver' in window) {
@@ -260,15 +301,122 @@
     fo.observe(freshTrack);
   }
 
-  /* ---------- scroll pump (rAF-throttled) ---------- */
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { updateRows(); updateFooter(); ticking = false; });
+  /* ---------- MOTION SCENES : GSAP ScrollTrigger ----------
+     One device per section, transform/opacity only, ease expo.out (the
+     reference's cubic-bezier(0.19,1,0.22,1) family). Scrubs are ease:'none'
+     so scroll and motion stay 1:1. No pinning: the sections flow as built. */
+  function buildMotionScenes() {
+    var EASE = 'expo.out';
+    /* hero : video scales + drifts as you leave it, headline rises and fades */
+    gsap.to('.hero-video', {
+      scale: 1.15, yPercent: 6, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to('.hero-title', {
+      y: -140, opacity: 0.25, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    /* intro : line-mask title rise, copy rises after it, photo clip-wipes up,
+       giant B parallaxes */
+    gsap.from('.intro-line', {
+      yPercent: 112, duration: 1, ease: EASE, stagger: 0.09,
+      scrollTrigger: { trigger: '.intro-title', start: 'top 82%', once: true }
+    });
+    gsap.from(['.intro-serif', '.intro-body', '.intro-inner .pill'], {
+      y: 28, opacity: 0, duration: .9, ease: EASE, stagger: .1,
+      scrollTrigger: { trigger: '.intro-title', start: 'top 78%', once: true }
+    });
+    gsap.fromTo('.intro-photo', { clipPath: 'inset(100% 0% 0% 0%)' }, {
+      clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: EASE,
+      scrollTrigger: { trigger: '.intro-photo', start: 'top 85%', once: true }
+    });
+    gsap.fromTo('.intro-photo img', { scale: 1.22 }, {
+      scale: 1, duration: 1.1, ease: EASE,
+      scrollTrigger: { trigger: '.intro-photo', start: 'top 85%', once: true }
+    });
+    gsap.to('.intro-b', {
+      yPercent: -24, ease: 'none',
+      scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+    /* featured : stage photo slowly zooms as you scroll through it */
+    gsap.fromTo('#featStageBg', { scale: 1.06 }, {
+      scale: 1.16, ease: 'none',
+      scrollTrigger: { trigger: '.featured', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+    /* work list : one trigger per row drives the active row + portrait, one
+       trigger drives the progress bar, the portrait photo breathes */
+    rows.forEach(function (row) {
+      ScrollTrigger.create({
+        trigger: row, start: 'top 58%', end: 'bottom 42%',
+        onToggle: function (self) { if (self.isActive) activateRow(row); }
+      });
+    });
+    ScrollTrigger.create({
+      trigger: '#workList', start: 'top bottom', end: 'bottom top',
+      onUpdate: function (self) { if (progress) progress.style.width = (10 + self.progress * 90) + '%'; }
+    });
+    gsap.fromTo('#workPortraitImg', { scale: 1.08 }, {
+      scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '#workList', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+    /* fresh : title line-mask, cards rise in a stagger */
+    gsap.from('.fresh-title', {
+      yPercent: 112, duration: 1, ease: EASE,
+      scrollTrigger: { trigger: '.fresh-title', start: 'top 88%', once: true }
+    });
+    gsap.from('.fcard', {
+      y: 56, opacity: 0, duration: .9, ease: EASE, stagger: .08,
+      scrollTrigger: { trigger: '.fresh-track', start: 'top 88%', once: true }
+    });
+    /* marquee : background slowly zooms, giant B drifts up */
+    gsap.fromTo('.mq-bgs', { scale: 1.06 }, {
+      scale: 1.14, ease: 'none',
+      scrollTrigger: { trigger: '.marquee', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+    gsap.to('.mq-b', {
+      y: -70, ease: 'none',
+      scrollTrigger: { trigger: '.marquee', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+    /* footer : wordmark slides left as you scroll through the footer,
+       columns rise in */
+    gsap.fromTo('#footWord', { xPercent: 0 }, {
+      xPercent: -14, ease: 'none',
+      scrollTrigger: { trigger: '.site-footer', start: 'top bottom', end: 'bottom bottom', scrub: true }
+    });
+    gsap.from('.foot-cols > *', {
+      y: 28, opacity: 0, duration: .9, ease: EASE, stagger: .1,
+      scrollTrigger: { trigger: '.site-footer', start: 'top 82%', once: true }
+    });
+    /* cookie : slides up once the page has settled */
+    gsap.from('#cookie', { y: 24, opacity: 0, duration: .7, ease: EASE, delay: 1.1 });
+    /* layout shifts after load (fonts, images) move trigger positions */
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+    }
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  updateRows();
-  updateFooter();
+
+  /* ---------- scroll pump (rAF-throttled) — fallback only ----------
+     With Lenis + ScrollTrigger live, the scenes above drive the rows and the
+     footer. The pump runs only when the motion libraries are absent (or the
+     scene build threw), so the page never has two drivers fighting. */
+  if (hasMotion) {
+    try { buildMotionScenes(); }
+    catch (e) {
+      hasMotion = false;
+      try { ScrollTrigger.getAll().forEach(function (t) { t.kill(); }); } catch (e2) { /* ignore */ }
+    }
+  }
+  if (!hasMotion) {
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { updateRows(); updateFooter(); ticking = false; });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateRows();
+    updateFooter();
+  }
 })();
