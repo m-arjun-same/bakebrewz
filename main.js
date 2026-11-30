@@ -23,28 +23,37 @@
     revealEls.forEach(function (el) { ro.observe(el); });
   } else { revealEls.forEach(function (el) { el.classList.add('in'); }); }
 
-  /* ---------- featured strip : autoplay loop, dots, counter ---------- */
+  /* ---------- featured : full-viewport stage + slim bar, autoplay loop ---------- */
   var slides = [
-    { name: 'Signature Sandwich', img: 'https://platedwhisk.com/wp-content/uploads/2026/01/Image_x1-28.png' },
-    { name: 'Sizzling Brownie', img: 'https://brownieculturecafe.com/_next/image?url=%2Fimages%2Fsizzling-brownie-fudge.jpg&w=828&q=75' },
-    { name: 'Designer Cakes', img: 'https://minio.hangoutcakes.com/products/images/products/00011690-1-scaled.webp' },
-    { name: 'Golden Delight Waffle', img: 'https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg' },
-    { name: 'Cloud Coffee Brew', img: 'https://practicalwanderlust.com/wp-content/uploads/2017/05/Cold-Brew-coffee-1024x642.jpg' }
+    { name: 'Signature Sandwich', word: 'SANDWICH', tag: 'Fresh. Flavorful. Irresistible.', img: 'https://platedwhisk.com/wp-content/uploads/2026/01/Image_x1-28.png' },
+    { name: 'Sizzling Brownie', word: 'BROWNIE', tag: 'Hot plate. Cold ice cream.', img: 'https://brownieculturecafe.com/_next/image?url=%2Fimages%2Fsizzling-brownie-fudge.jpg&w=828&q=75' },
+    { name: 'Designer Cakes', word: 'CAKES', tag: 'Life\u2019s sweetest moments celebrated!', img: 'https://minio.hangoutcakes.com/products/images/products/00011690-1-scaled.webp' },
+    { name: 'Golden Delight Waffle', word: 'WAFFLE', tag: 'Waffles with sauce & ice cream.', img: 'https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg' },
+    { name: 'Cloud Coffee Brew', word: 'COFFEE', tag: 'Signature iced coffee.', img: 'https://practicalwanderlust.com/wp-content/uploads/2017/05/Cold-Brew-coffee-1024x642.jpg' }
   ];
-  var featSlide = document.querySelector('.feat-slide');
+  var featSection = document.querySelector('.featured');
+  var featStageBg = document.getElementById('featStageBg');
+  var featStageWord = document.getElementById('featStageWord');
+  var featStageTag = document.getElementById('featStageTag');
   var featWord = document.querySelector('.feat-word');
   var featName = document.getElementById('featName');
   var featNum = document.getElementById('featNum');
   var dots = Array.prototype.slice.call(document.querySelectorAll('#featDots .dot'));
-  var featIndex = 0, featTimer = null;
-  var featWords = ['SANDWICH', 'BROWNIE', 'CAKES', 'WAFFLE', 'COFFEE'];
+  var featIndex = 0, featTimer = null, featFadeT = null;
   function showFeat(i) {
     featIndex = (i + slides.length) % slides.length;
     var s = slides[featIndex];
-    featSlide.style.setProperty('--bg', "url('" + s.img + "')");
-    featWord.textContent = featWords[featIndex];
-    featName.textContent = s.name;
-    featNum.textContent = String(featIndex + 1);
+    if (featSection) featSection.style.setProperty('--bg', "url('" + s.img + "')");
+    if (featStageBg) {
+      featStageBg.style.opacity = '0';
+      if (featFadeT) clearTimeout(featFadeT);
+      featFadeT = setTimeout(function () { featStageBg.style.opacity = '1'; }, 320);
+    }
+    if (featStageWord) featStageWord.textContent = s.word;
+    if (featStageTag) featStageTag.textContent = s.tag;
+    if (featWord) featWord.textContent = s.word;
+    if (featName) featName.textContent = s.name;
+    if (featNum) featNum.textContent = String(featIndex + 1);
     dots.forEach(function (d, j) { d.classList.toggle('is-active', j === featIndex); });
   }
   function startFeat() { stopFeat(); featTimer = setInterval(function () { showFeat(featIndex + 1); }, 6000); }
@@ -52,27 +61,43 @@
   dots.forEach(function (d) {
     d.addEventListener('click', function () { showFeat(parseInt(d.getAttribute('data-go'), 10)); startFeat(); });
   });
-  if (featSlide) {
-    featSlide.addEventListener('mouseenter', stopFeat);
-    featSlide.addEventListener('mouseleave', startFeat);
+  if (featSection) {
+    featSection.addEventListener('mouseenter', stopFeat);
+    featSection.addEventListener('mouseleave', startFeat);
     startFeat();
   }
 
-  /* ---------- work list : scroll-driven active row + progress ---------- */
+  /* ---------- work list : scroll-driven active row + two-layer knockout ---------- */
   var rows = Array.prototype.slice.call(document.querySelectorAll('.wrow'));
   var progress = document.getElementById('workProgress');
   var list = document.getElementById('workList');
+  function clearRows() {
+    rows.forEach(function (r) { r.classList.remove('is-active'); });
+  }
   function updateRows() {
-    if (!rows.length || list.hidden) return;
+    if (!rows.length) return;
+    if (list.hidden) { clearRows(); return; }
+    var lb = list.getBoundingClientRect();
+    if (lb.bottom < 0 || lb.top > window.innerHeight) { clearRows(); return; }
     var mid = window.innerHeight * 0.5, best = null, bestD = Infinity;
     rows.forEach(function (r) {
       var b = r.getBoundingClientRect();
       var d = Math.abs((b.top + b.bottom) / 2 - mid);
       if (d < bestD) { bestD = d; best = r; }
     });
-    rows.forEach(function (r) { r.classList.toggle('is-active', r === best); });
+    rows.forEach(function (r) {
+      var on = r === best;
+      r.classList.toggle('is-active', on);
+      if (on) {
+        /* align the knockout photo slice with the fixed central portrait:
+           the photo is centred on the viewport, the name on the row centre */
+        var b = r.getBoundingClientRect();
+        var dy = ((b.top + b.bottom) / 2 - mid);
+        var knock = r.querySelector('.wname-knock');
+        if (knock) knock.style.backgroundPosition = 'center calc(50% + ' + dy.toFixed(1) + 'px)';
+      }
+    });
     if (progress && list) {
-      var lb = list.getBoundingClientRect();
       var total = lb.height - window.innerHeight;
       var done = Math.min(1, Math.max(0, -lb.top / (total || 1)));
       progress.style.width = (10 + done * 90) + '%';
@@ -89,7 +114,7 @@
     grid.hidden = !isGrid;
     btnList.classList.toggle('is-active', !isGrid);
     btnGrid.classList.toggle('is-active', isGrid);
-    if (!isGrid) updateRows();
+    if (isGrid) clearRows(); else updateRows();
   }
   btnList.addEventListener('click', function () { setView('list'); });
   btnGrid.addEventListener('click', function () { setView('grid'); });
@@ -130,6 +155,14 @@
     var p = Math.min(1, Math.max(0, (window.innerHeight - b.top) / (window.innerHeight + b.height)));
     footWord.style.transform = 'translateX(' + (-p * 14) + '%)';
   }
+
+  /* ---------- cookie banner : dismiss on Accept or Decline ---------- */
+  var cookie = document.getElementById('cookie');
+  function hideCookie() { if (cookie) cookie.classList.add('hide'); }
+  var cA = document.getElementById('cookieAccept');
+  var cD = document.getElementById('cookieDecline');
+  if (cA) cA.addEventListener('click', hideCookie);
+  if (cD) cD.addEventListener('click', hideCookie);
 
   /* ---------- scroll pump (rAF-throttled) ---------- */
   var ticking = false;
