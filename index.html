@@ -28,7 +28,7 @@
 
   <!-- HERO : full-viewport showreel video, staggered 3-line headline, no CTA -->
   <section class="hero" aria-label="Bakebrewz — Slice. Sip. Savour.">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-02-27T20%3A09%3A28.520Z-ea59765a-2afe-4723-863d-bf9eef0d625c&amp;w=3840&amp;q=75">
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-02-27T20%3A09%3A28.520Z-ea59765a-2afe-4723-863d-bf9eef0d625c&amp;w=3840&amp;q=75">
       <source src="https://videos.pexels.com/video-files/4121749/4121749-hd_1920_1080_25fps.mp4" type="video/mp4">
     </video>
     <div class="hero-shade"></div>
@@ -53,6 +53,10 @@
       <p class="intro-body">Designer cakes, signature sandwiches and cloud coffee &mdash; baked fresh, made to be remembered. A women-led venture by cake artist Nandita, former guest chef with Marriott Group of Hotels.</p>
       <a class="pill pill--dark" href="#visit">VISIT US &rarr;</a>
     </div>
+    <figure class="intro-photo" aria-label="Bakery display case">
+      <img src="https://image.inblog.dev/?url=https%3A%2F%2Fsource.inblog.dev%2Ffeatured_image%2F2026-03-18T02%3A26%3A07.465Z-ce1609d7-bb03-4ec2-965d-3a16457d5f3c&amp;w=828&amp;q=85" alt="Bakery cafe interior with a full display case" loading="lazy">
+      <span class="intro-photo-b" aria-hidden="true">B</span>
+    </figure>
   </section>
 
   <!-- FEATURED : full-viewport carousel + slim bottom bar -->
@@ -60,12 +64,11 @@
     <div class="feat-stage" id="featStage">
       <div class="feat-stage-bg" id="featStageBg"></div>
       <div class="feat-stage-shade"></div>
-      <div class="feat-stage-word" id="featStageWord">SANDWICH</div>
+      <div class="feat-stage-word" id="featStageWord"><span id="featStageWordL1">SIGNATURE</span><span id="featStageWordL2">SANDWICH</span></div>
       <p class="feat-stage-tag" id="featStageTag">Fresh. Flavorful. Irresistible.</p>
     </div>
     <div class="feat-bar">
       <div class="feat-left">
-        <div class="feat-word" aria-hidden="true">SANDWICH</div>
         <div class="feat-sub">FEATURED SIGNATURES</div>
         <a class="feat-all" href="#menu">ALL MENU &rarr;</a>
       </div>
@@ -90,55 +93,51 @@
   <!-- WORK : scroll-driven LIST (default) / horizontal GRID (toggle) -->
   <section class="work" id="menu" aria-label="Menu">
     <div class="work-list" id="workList">
-      <article class="wrow is-active" style="--img:url('https://foodieefairy.com/wp-content/uploads/2026/05/unnamed-file-992.webp')">
+      <div class="work-stage" aria-hidden="true">
+        <div class="work-portrait">
+          <img id="workPortraitImg" src="https://foodieefairy.com/wp-content/uploads/2026/05/unnamed-file-992.webp" alt="">
+          <span class="work-tag" id="workPortraitTag">Fresh. Flavorful. Irresistible.</span>
+        </div>
+      </div>
+      <article class="wrow is-active" data-img="https://foodieefairy.com/wp-content/uploads/2026/05/unnamed-file-992.webp" data-tag="Fresh. Flavorful. Irresistible." style="--img:url('https://foodieefairy.com/wp-content/uploads/2026/05/unnamed-file-992.webp')">
         <span class="wnum">01</span>
         <h3 class="wname"><span class="wname-solid">SIGNATURE SANDWICH</span><span class="wname-knock" aria-hidden="true">SIGNATURE SANDWICH</span></h3>
-        <figure class="wimg"><img src="https://foodieefairy.com/wp-content/uploads/2026/05/unnamed-file-992.webp" alt="Caprese focaccia sandwich with tomato, mozzarella and basil" loading="lazy"><figcaption class="wtag">Fresh. Flavorful. Irresistible.</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://dineinpetweb.gumlet.io/homewebsite/152749/thumb_1731923066_2024_11_18_15_14_19_Des_Brownie_Sizzler.jpg')">
+      <article class="wrow" data-img="https://dineinpetweb.gumlet.io/homewebsite/152749/thumb_1731923066_2024_11_18_15_14_19_Des_Brownie_Sizzler.jpg" data-tag="Hot plate. Cold ice cream." style="--img:url('https://dineinpetweb.gumlet.io/homewebsite/152749/thumb_1731923066_2024_11_18_15_14_19_Des_Brownie_Sizzler.jpg')">
         <span class="wnum">02</span>
         <h3 class="wname"><span class="wname-solid">SIZZLING BROWNIE</span><span class="wname-knock" aria-hidden="true">SIZZLING BROWNIE</span></h3>
-        <figure class="wimg"><img src="https://dineinpetweb.gumlet.io/homewebsite/152749/thumb_1731923066_2024_11_18_15_14_19_Des_Brownie_Sizzler.jpg" alt="Sizzling brownie with vanilla ice cream on a hot plate" loading="lazy"><figcaption class="wtag">Hot plate. Cold ice cream.</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://img.clevup.in/520534/cat-theme-cakes-1782729706137.jpg')">
+      <article class="wrow" data-img="https://img.clevup.in/520534/cat-theme-cakes-1782729706137.jpg" data-tag="Life&rsquo;s sweetest moments celebrated!" style="--img:url('https://img.clevup.in/520534/cat-theme-cakes-1782729706137.jpg')">
         <span class="wnum">03</span>
         <h3 class="wname"><span class="wname-solid">DESIGNER CAKES</span><span class="wname-knock" aria-hidden="true">DESIGNER CAKES</span></h3>
-        <figure class="wimg"><img src="https://img.clevup.in/520534/cat-theme-cakes-1782729706137.jpg" alt="Two-tier pink celebration cake with fresh flowers" loading="lazy"><figcaption class="wtag">Life&rsquo;s sweetest moments celebrated!</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg')">
+      <article class="wrow" data-img="https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg" data-tag="Waffles with sauce &amp; ice cream." style="--img:url('https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg')">
         <span class="wnum">04</span>
         <h3 class="wname"><span class="wname-solid">GOLDEN DELIGHT WAFFLE</span><span class="wname-knock" aria-hidden="true">GOLDEN DELIGHT WAFFLE</span></h3>
-        <figure class="wimg"><img src="https://blog.caterwize.co.za/wp-content/uploads/2024/08/waffles-with-ice-cream-and-hot-fruits-sauce-2023-11-27-05-10-26-utc-1536x1024.jpg" alt="Golden waffles with berries and vanilla ice cream" loading="lazy"><figcaption class="wtag">Waffles with sauce &amp; ice cream.</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://b2287888.assetcdn.net/2.0/2287888/wp-content/uploads/2025/06/iced-coffee-glass-cafe-768x578.jpg?lossy=1&amp;strip=1&amp;webp=1')">
+      <article class="wrow" data-img="https://b2287888.assetcdn.net/2.0/2287888/wp-content/uploads/2025/06/iced-coffee-glass-cafe-768x578.jpg?lossy=1&amp;strip=1&amp;webp=1" data-tag="Signature iced coffee." style="--img:url('https://b2287888.assetcdn.net/2.0/2287888/wp-content/uploads/2025/06/iced-coffee-glass-cafe-768x578.jpg?lossy=1&amp;strip=1&amp;webp=1')">
         <span class="wnum">05</span>
         <h3 class="wname"><span class="wname-solid">CLOUD COFFEE</span><span class="wname-knock" aria-hidden="true">CLOUD COFFEE</span></h3>
-        <figure class="wimg"><img src="https://b2287888.assetcdn.net/2.0/2287888/wp-content/uploads/2025/06/iced-coffee-glass-cafe-768x578.jpg?lossy=1&amp;strip=1&amp;webp=1" alt="Iced coffee in a tall glass at a cafe counter" loading="lazy"><figcaption class="wtag">Signature iced coffee.</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://images.squarespace-cdn.com/content/64b612eb026a1230c1977192/225dbb41-adeb-47c5-bf63-612bd60ddca1/C98DF81E-1C15-45EE-804A-ECD21350B7EE.jpeg?format=1500w&amp;content-type=image%2Fjpeg')">
+      <article class="wrow" data-img="https://images.squarespace-cdn.com/content/64b612eb026a1230c1977192/225dbb41-adeb-47c5-bf63-612bd60ddca1/C98DF81E-1C15-45EE-804A-ECD21350B7EE.jpeg?format=1500w&amp;content-type=image%2Fjpeg" data-tag="Sweet moments start here." style="--img:url('https://images.squarespace-cdn.com/content/64b612eb026a1230c1977192/225dbb41-adeb-47c5-bf63-612bd60ddca1/C98DF81E-1C15-45EE-804A-ECD21350B7EE.jpeg?format=1500w&amp;content-type=image%2Fjpeg')">
         <span class="wnum">06</span>
         <h3 class="wname"><span class="wname-solid">BENTO CAKES</span><span class="wname-knock" aria-hidden="true">BENTO CAKES</span></h3>
-        <figure class="wimg"><img src="https://images.squarespace-cdn.com/content/64b612eb026a1230c1977192/225dbb41-adeb-47c5-bf63-612bd60ddca1/C98DF81E-1C15-45EE-804A-ECD21350B7EE.jpeg?format=1500w&amp;content-type=image%2Fjpeg" alt="Small pastel bento cakes in takeout boxes" loading="lazy"><figcaption class="wtag">Sweet moments start here.</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://www.ifyougiveablondeakitchen.com/wp-content/uploads/2023/04/tres-leches-cake-open-graph-image.jpg')">
+      <article class="wrow" data-img="https://www.ifyougiveablondeakitchen.com/wp-content/uploads/2023/04/tres-leches-cake-open-graph-image.jpg" data-tag="Soft, milky, baked fresh." style="--img:url('https://www.ifyougiveablondeakitchen.com/wp-content/uploads/2023/04/tres-leches-cake-open-graph-image.jpg')">
         <span class="wnum">07</span>
         <h3 class="wname"><span class="wname-solid">TRES LECHES</span><span class="wname-knock" aria-hidden="true">TRES LECHES</span></h3>
-        <figure class="wimg"><img src="https://www.ifyougiveablondeakitchen.com/wp-content/uploads/2023/04/tres-leches-cake-open-graph-image.jpg" alt="Slice of tres leches cake with whipped cream and strawberry" loading="lazy"><figcaption class="wtag">Soft, milky, baked fresh.</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://b.zmtcdn.com/data/dish_photos/3f0/43923d97fa433b8b64991e89ed9943f0.png')">
+      <article class="wrow" data-img="https://b.zmtcdn.com/data/dish_photos/3f0/43923d97fa433b8b64991e89ed9943f0.png" data-tag="Yellow cake, topped with nuts." style="--img:url('https://b.zmtcdn.com/data/dish_photos/3f0/43923d97fa433b8b64991e89ed9943f0.png')">
         <span class="wnum">08</span>
         <h3 class="wname"><span class="wname-solid">MAWA CAKE</span><span class="wname-knock" aria-hidden="true">MAWA CAKE</span></h3>
-        <figure class="wimg"><img src="https://b.zmtcdn.com/data/dish_photos/3f0/43923d97fa433b8b64991e89ed9943f0.png" alt="Slices of yellow mawa cake with golden-brown tops" loading="lazy"><figcaption class="wtag">Yellow cake, topped with nuts.</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://asters.ca/__autogenerated__regular/collection/macaronsedited/3X2A8326.webp')">
+      <article class="wrow" data-img="https://asters.ca/__autogenerated__regular/collection/macaronsedited/3X2A8326.webp" data-tag="Crisp outside, soft inside." style="--img:url('https://asters.ca/__autogenerated__regular/collection/macaronsedited/3X2A8326.webp')">
         <span class="wnum">09</span>
         <h3 class="wname"><span class="wname-solid">MACARONS</span><span class="wname-knock" aria-hidden="true">MACARONS</span></h3>
-        <figure class="wimg"><img src="https://asters.ca/__autogenerated__regular/collection/macaronsedited/3X2A8326.webp" alt="Stack of colourful macarons" loading="lazy"><figcaption class="wtag">Crisp outside, soft inside.</figcaption></figure>
       </article>
-      <article class="wrow" style="--img:url('https://www.bettantbakery.com/wp-content/uploads/2024/09/Croissant_0002-scaled.jpg')">
+      <article class="wrow" data-img="https://www.bettantbakery.com/wp-content/uploads/2024/09/Croissant_0002-scaled.jpg" data-tag="Signature croissants, freshly baked." style="--img:url('https://www.bettantbakery.com/wp-content/uploads/2024/09/Croissant_0002-scaled.jpg')">
         <span class="wnum">10</span>
         <h3 class="wname"><span class="wname-solid">CROISSANTS</span><span class="wname-knock" aria-hidden="true">CROISSANTS</span></h3>
-        <figure class="wimg"><img src="https://www.bettantbakery.com/wp-content/uploads/2024/09/Croissant_0002-scaled.jpg" alt="Shelves of golden freshly baked croissants" loading="lazy"><figcaption class="wtag">Signature croissants, freshly baked.</figcaption></figure>
       </article>
     </div>
 
@@ -203,15 +202,19 @@
     <div class="mq-b" aria-hidden="true">B</div>
     <div class="mq-words" id="mqWords">
       <div class="mq-row">
-        <button type="button" class="mq-word is-active" data-word="0">DESIGNER CAKES</button>
-        <button type="button" class="mq-word" data-word="1">SIGNATURE SANDWICH</button>
-        <button type="button" class="mq-word" data-word="2">SIZZLING BROWNIE</button>
-        <button type="button" class="mq-word" data-word="3">CLOUD COFFEE</button>
+        <button type="button" class="mq-word is-active" data-word="0">CAKES</button>
+        <button type="button" class="mq-word" data-word="1">SANDWICH</button>
       </div>
       <div class="mq-row mq-row--2">
-        <button type="button" class="mq-word" data-word="4">GOLDEN WAFFLE</button>
-        <button type="button" class="mq-word" data-word="5">BENTO CAKES</button>
-        <button type="button" class="mq-word" data-word="6">FRESH BREADS</button>
+        <button type="button" class="mq-word" data-word="2">BROWNIE</button>
+        <button type="button" class="mq-word" data-word="3">COFFEE</button>
+      </div>
+      <div class="mq-row mq-row--3">
+        <button type="button" class="mq-word" data-word="4">WAFFLE</button>
+        <button type="button" class="mq-word" data-word="5">BENTO</button>
+      </div>
+      <div class="mq-row mq-row--4">
+        <button type="button" class="mq-word" data-word="6">BREADS</button>
         <button type="button" class="mq-word" data-word="7">BOBA</button>
       </div>
     </div>
@@ -239,37 +242,29 @@
         <a class="pill pill--white" href="https://wa.me/919163532292" target="_blank" rel="noopener">ORDER ON WHATSAPP &rarr;</a>
       </div>
     </div>
-    <div class="foot-mid">
-      <div class="foot-loc">
-        <span class="foot-label">GET IN TOUCH</span>
-        <address>
-          G floor, H No. 16-31-575, KPHB 6th Phase Rd,<br>
-          Kukatpally Housing Board Colony, Hyderabad,<br>
-          Telangana 500085
-        </address>
-        <p class="foot-contact">
-          <a href="https://wa.me/919163532292" target="_blank" rel="noopener">WhatsApp 91635 32292</a><br>
-          <a href="https://www.instagram.com/bakebrewz/" target="_blank" rel="noopener">Instagram @bakebrewz</a>
-        </p>
-        <a class="pill pill--white foot-cta" href="https://wa.me/919163532292" target="_blank" rel="noopener">ORDER ON WHATSAPP &rarr;</a>
-      </div>
-    </div>
     <div class="foot-word" aria-hidden="true"><span id="footWord">BAKEBREWZ&nbsp;BAKEBREWZ&nbsp;BAKEBREWZ</span></div>
+    <div class="foot-locs">
+      <span>G FLOOR, H NO. 16-31-575, KPHB 6TH PHASE RD, KUKATPALLY, HYDERABAD 500085</span>
+      <span>WHATSAPP 91635 32292</span>
+      <span>INSTAGRAM @BAKEBREWZ</span>
+    </div>
     <div class="foot-base">
-      <span>&copy; BAKEBREWZ 2026. ALL RIGHTS RESERVED.</span>
       <span class="foot-legal">PRIVACY &middot; TERMS &middot; COOKIES</span>
       <span>KPHB PHASE 6 &middot; HYDERABAD</span>
+      <span>&copy; BAKEBREWZ 2026. ALL RIGHTS RESERVED.</span>
     </div>
   </footer>
 
 </main>
 
-<!-- COOKIE BANNER : dark pill, bottom-left, dismisses on click -->
-<div class="cookie" id="cookie" role="dialog" aria-label="Cookie consent">
+<!-- COOKIE BANNER : white box, bottom-right, dismisses on click -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie preferences">
+  <p class="cookie-title">COOKIE PREFERENCES</p>
   <p>We use cookies to improve your experience.</p>
   <div class="cookie-btns">
-    <button type="button" class="cookie-btn" id="cookieAccept">Accept</button>
-    <button type="button" class="cookie-btn" id="cookieDecline">Decline</button>
+    <button type="button" class="cookie-btn" id="cookieCustomise">CUSTOMISE</button>
+    <button type="button" class="cookie-btn" id="cookieDecline">DECLINE ALL</button>
+    <button type="button" class="cookie-btn cookie-btn--solid" id="cookieAccept">ACCEPT ALL</button>
   </div>
 </div>
 
