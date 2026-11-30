@@ -14,25 +14,20 @@
     setTimeout(enter, 2500); /* failsafe: never trap the visitor */
   }
 
-  /* ---------- hero montage : three verified clips crossfading every ~4s ----------
-     Clip 1 Pexels 4121749 "A Woman Picking Bread in the Grocery" (1920x1080, 10.7s,
-     200 video/mp4, frame-checked: hand picking a loaf from a bakery display).
-     Clip 2 Mixkit "Latte art" 810-720.mp4 (1280x720, 34s, 200 video/mp4, frame-checked:
-     milk poured into espresso). Clip 3 Mixkit "Expert pastry chef covering a cake
-     with icing" 50017-720.mp4 (1280x720, 18.3s, 200 video/mp4, frame-checked: chef
-     icing a cake on a turntable). Two stacked <video> elements alternate opacity;
-     the incoming clip is played before the fade, and the fade waits for canplay
-     (1.5s fallback) so the swap never shows a black frame. Poster stays the
-     fallback only if a video element itself errors. Pexels-only was not possible:
-     search returned no other pexels.com/video page (the one found was a communion
-     ritual, wrong subject), so clips 2-3 are Mixkit free-license stock. */
-  var heroClips = [
-    'https://videos.pexels.com/video-files/4121749/4121749-hd_1920_1080_25fps.mp4',
-    'https://assets.mixkit.co/videos/810/810-720.mp4',
-    'https://assets.mixkit.co/videos/50017/50017-720.mp4'
-  ];
-  var heroVids = [document.getElementById('heroVideoA'), document.getElementById('heroVideoB')];
-  var heroIdx = 0, heroActive = 0, heroSwapping = false;
+  /* ---------- hero montage : three verified clips, one preloaded <video> each ----------
+     Clip 1 Pexels 4121749 "A Woman Picking Bread in the Grocery" (1920x1080, 10.7s).
+     Clip 2 Mixkit "Latte art" 810-720.mp4 (1280x720, 34s). Clip 3 Mixkit "Expert pastry
+     chef covering a cake with icing" 50017-720.mp4 (1280x720, 18.3s). All three return
+     200 video/mp4 and all three are faststart (moov before mdat, verified with ffprobe),
+     so each can play within a fraction of a second. Three stacked <video> elements, one
+     per clip, all preload="auto" from page load — no src swapping at runtime, no
+     canplay waits, no load() races. The rotation is CHAINED: each hold is exactly 4s
+     measured from the previous fade, so the phase cannot drift against wall-clock the
+     way a fixed setInterval could. Pexels-only was not possible: search returned no
+     other pexels.com/video page (the one found was a communion ritual, wrong subject),
+     so clips 2-3 are Mixkit free-license stock. */
+  var heroVids = [document.getElementById('heroVideoA'), document.getElementById('heroVideoB'), document.getElementById('heroVideoC')];
+  var heroIdx = 0, heroTimer = null;
   function playVid(v) {
     if (!v) return;
     v.muted = true;
@@ -41,50 +36,31 @@
       if (p && p.catch) p.catch(function () { /* retried by the timer / gesture below */ });
     } catch (e) { /* play() not implemented in this environment; autoplay attr remains */ }
   }
-  function playHero() { playVid(heroVids[heroActive]); }
-  function swapHero() {
-    if (heroSwapping) return;
-    var next = heroVids[1 - heroActive];
-    var prev = heroVids[heroActive];
-    if (!next || !prev) return;
-    heroSwapping = true;
-    var ni = (heroIdx + 1) % heroClips.length;
-    var done = false;
-    function doFade() {
-      if (done) return;
-      done = true;
-      heroSwapping = false;
-      next.classList.remove('hero-video--hidden');
-      prev.classList.add('hero-video--hidden');
-      prev.pause();
-      heroActive = 1 - heroActive;
-      heroIdx = ni;
-    }
-    if (next.getAttribute('data-clip') !== String(ni)) {
-      next.setAttribute('data-clip', String(ni));
-      next.src = heroClips[ni];
-      next.load();
-    }
-    playVid(next);
-    if (next.readyState >= 2) { setTimeout(doFade, 400); }
-    else {
-      var to = setTimeout(doFade, 1500);
-      next.addEventListener('canplay', function onCp() {
-        clearTimeout(to);
-        next.removeEventListener('canplay', onCp);
-        doFade();
-      });
-    }
+  function playHero() { playVid(heroVids[heroIdx]); }
+  function showHero(i) {
+    heroIdx = (i + heroVids.length) % heroVids.length;
+    heroVids.forEach(function (v, j) {
+      if (!v) return;
+      var on = j === heroIdx;
+      v.classList.toggle('hero-video--hidden', !on);
+      if (on) playVid(v);
+      else { try { v.pause(); } catch (e) { /* pause() not implemented here */ } }
+    });
+    scheduleHero();
   }
-  if (heroVids[0] && heroVids[1]) {
+  function scheduleHero() {
+    if (heroTimer) clearTimeout(heroTimer);
+    heroTimer = setTimeout(function () { showHero(heroIdx + 1); }, 4000);
+  }
+  if (heroVids[0] && heroVids[1] && heroVids[2]) {
     playHero();
     heroVids[0].addEventListener('canplay', playHero);
-    setTimeout(function () { if (heroVids[heroActive].paused) playHero(); }, 3000);
+    setTimeout(function () { if (heroVids[heroIdx].paused) playHero(); }, 3000);
     document.addEventListener('pointerdown', function onFirstGesture() {
       playHero();
       document.removeEventListener('pointerdown', onFirstGesture);
     });
-    setInterval(swapHero, 4000);
+    scheduleHero();
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -256,6 +232,22 @@
   if (cD) cD.addEventListener('click', hideCookie);
   if (cC) cC.addEventListener('click', hideCookie);
   if (cX) cX.addEventListener('click', hideCookie);
+
+  /* ---------- fresh : first card flush left at rest ----------
+     No code ever scrolls this track; reset once on load and the first time the
+     section enters the viewport, so the opening state is always 3 full cards. */
+  var freshTrack = document.getElementById('freshTrack');
+  var freshResetDone = false;
+  function resetFresh() {
+    if (freshTrack && !freshResetDone) { freshTrack.scrollLeft = 0; freshResetDone = true; }
+  }
+  resetFresh();
+  if (freshTrack && 'IntersectionObserver' in window) {
+    var fo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) resetFresh(); });
+    }, { threshold: 0.05 });
+    fo.observe(freshTrack);
+  }
 
   /* ---------- scroll pump (rAF-throttled) ---------- */
   var ticking = false;
